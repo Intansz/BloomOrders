@@ -42,7 +42,3 @@ Route::middleware('role:admin|cashier|chef')->group(function (){
 });
 
 
-
-
-
-

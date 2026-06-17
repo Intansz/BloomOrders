@@ -7,7 +7,8 @@
 
 @section('content')
     <div class="page-heading">
-        <h3>Selamat Datang, {{ Auth::user()->fullname }}!</h3>
+        <h2>Selamat Datang, {{ Auth::user()->fullname }}!</h2>
+        <p>Role: {{ Auth::user()->role->role_name }}</p>
     </div>
     <div class="page-content">
         <section class="row">
@@ -41,7 +42,8 @@
                                     </div>
                                     <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
                                         <h6 class="text-muted font-semibold">Pendapatan Hari Ini</h6>
-                                        <h6 class="font-extrabold mb-0">{{ 'Rp'. number_format($todayRevenue, 0, ',','.') }}</h6>
+                                        <h6 class="font-extrabold mb-0">{{ 'Rp' . number_format($todayRevenue, 0, ',', '.') }}
+                                        </h6>
                                     </div>
                                 </div>
                             </div>
@@ -75,7 +77,8 @@
                                     </div>
                                     <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
                                         <h6 class="text-muted font-semibold">Total Pendapatan</h6>
-                                        <h6 class="font-extrabold mb-0">{{ 'Rp'. number_format($totalRevenue, 0, ',','.') }}</h6>
+                                        <h6 class="font-extrabold mb-0">{{ 'Rp' . number_format($totalRevenue, 0, ',', '.') }}
+                                        </h6>
                                     </div>
                                 </div>
                             </div>

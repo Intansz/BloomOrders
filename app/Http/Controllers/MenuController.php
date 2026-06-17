@@ -167,7 +167,7 @@ class MenuController extends Controller
             'user_id' => $user->id,
             'subtotal' => $totalAmount,
             'tax' => 0.1 * $totalAmount,
-            'grand_total' => $totalAmount + (0.1 * $totalAmount),
+            'grandtotal' => $totalAmount + (0.1 * $totalAmount),
             'status' => 'pending',
             'table_number' => $tableNumber,
             'payment_method' => $request->payment_method,
@@ -198,7 +198,7 @@ class MenuController extends Controller
             $params = [
                     'transaction_details' => [
                         'order_id' => $order->order_code,
-                        'gross_amount' =>  (int) $order->grand_total,
+                        'gross_amount' =>  (int) $order->grandtotal,
                 ],
                     'item_details' => $itemDetails,
                     'customer_details' => [
@@ -240,6 +240,7 @@ class MenuController extends Controller
         }
 
         return view('customer.success', compact('order', 'orderItems'));
-
+    
     }
+    
 }
